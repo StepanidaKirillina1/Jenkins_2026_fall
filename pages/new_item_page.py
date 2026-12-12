@@ -11,6 +11,12 @@ from pages.pipeline_configuration_page import PipelineConfigurationPage
 
 
 class NewItemPage(BasePage):
+    NEW_ITEM_HEADER = (By.CSS_SELECTOR, ".jenkins-app-bar h1")
+
+    def __init__(self, driver):
+        super().__init__(driver)
+        self.wait2.until(EC.visibility_of_element_located(self.NEW_ITEM_HEADER))
+
     def set_item_name(self, name: str) -> Self:
         self.wait2.until(EC.visibility_of_element_located((By.ID, "name"))).send_keys(name)
 
@@ -74,4 +80,4 @@ class NewItemPage(BasePage):
         return ok_button.is_enabled()
 
     def get_new_item_header_text(self) -> str:
-        return self.driver.find_element(By.CSS_SELECTOR, ".jenkins-app-bar h1").text
+        return self.driver.find_element(*self.NEW_ITEM_HEADER).text

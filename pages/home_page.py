@@ -31,7 +31,6 @@ class HomePage(BasePage):
 
     def click_new_item_link(self) -> NewItemPage:
         self.driver.find_element(By.CSS_SELECTOR, "a[href='/view/all/newJob']").click()
-        self.wait2.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".jenkins-app-bar h1")))
 
         return NewItemPage(self.driver)
 
