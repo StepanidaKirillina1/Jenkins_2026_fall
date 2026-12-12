@@ -1,6 +1,4 @@
 import pytest
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions as EC
 from pages.home_page import HomePage
 
 
@@ -23,10 +21,12 @@ def test_ok_button_disabled_when_name_is_blank(browser):
     assert not is_ok_button_enabled
 
 @pytest.mark.parametrize("unsupported_characters", ["?", "*", "/", "!", "%", "$", "&", ";", ":"])
-def test_verify_error_message(browser, unsupported_characters, wait5):
+def test_verify_error_message(browser, unsupported_characters):
+    error_message = (
+        HomePage(browser)
+            .click_new_item_link()
+            .set_item_name(unsupported_characters)
+            .get_error_name_message()
+    )
 
-    browser.find_element(By.CSS_SELECTOR, "a[href='/view/all/newJob']").click()
-    browser.find_element(By.ID, "name").send_keys(unsupported_characters)
-
-    error_message = wait5.until(EC.visibility_of_element_located((By.CSS_SELECTOR, ".error"))).text
     assert error_message == f"‘{unsupported_characters}’ is an unsafe character"

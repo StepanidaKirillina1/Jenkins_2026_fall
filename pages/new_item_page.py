@@ -12,7 +12,7 @@ from pages.pipeline_configuration_page import PipelineConfigurationPage
 
 class NewItemPage(BasePage):
     def set_item_name(self, name: str) -> Self:
-        self.wait10.until(EC.visibility_of_element_located((By.ID, "name"))).send_keys(name)
+        self.wait2.until(EC.visibility_of_element_located((By.ID, "name"))).send_keys(name)
 
         return self
 
