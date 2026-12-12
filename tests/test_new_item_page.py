@@ -14,9 +14,13 @@ def test_open_new_item_creation_page(browser):
     assert new_item_header_text == "New Item"
 
 def test_ok_button_disabled_when_name_is_blank(browser):
+    is_ok_button_enabled = (
+        HomePage(browser)
+            .click_new_item_link()
+            .is_ok_button_enabled()
+    )
 
-    browser.find_element(By.CSS_SELECTOR, "a[href='/view/all/newJob']").click()
-    assert not browser.find_element(By.ID, "ok-button").is_enabled()
+    assert not is_ok_button_enabled
 
 @pytest.mark.parametrize("unsupported_characters", ["?", "*", "/", "!", "%", "$", "&", ";", ":"])
 def test_verify_error_message(browser, unsupported_characters, wait5):

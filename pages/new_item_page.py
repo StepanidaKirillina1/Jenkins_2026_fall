@@ -1,5 +1,6 @@
 from typing import Self
 
+from selenium.webdriver import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -66,9 +67,11 @@ class NewItemPage(BasePage):
 
         return self.wait2.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[class = 'error']"))).is_displayed()
 
-    def is_ok_button_disabled(self) -> bool:
+    def is_ok_button_enabled(self) -> bool:
+        ok_button = self.wait2.until(EC.presence_of_element_located((By.ID, "ok-button")))
+        ActionChains(self.driver).scroll_to_element(ok_button).perform()
 
-        return bool(self.wait2.until(EC.element_attribute_to_include((By.ID, "ok-button"), "disabled")))
+        return ok_button.is_enabled()
 
     def get_new_item_header_text(self) -> str:
         return self.driver.find_element(By.CSS_SELECTOR, ".jenkins-app-bar h1").text
