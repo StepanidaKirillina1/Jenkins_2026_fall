@@ -5,8 +5,8 @@ from pages.home_page import HomePage
 def test_open_new_item_creation_page(browser):
     new_item_header_text = (
         HomePage(browser)
-        .click_new_item_link()
-        .get_new_item_header_text()
+            .click_new_item_link()
+            .get_new_item_header_text()
     )
 
     assert new_item_header_text == "New Item"
