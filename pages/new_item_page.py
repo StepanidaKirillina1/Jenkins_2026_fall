@@ -81,4 +81,4 @@ class NewItemPage(BasePage):
         return ok_button.is_enabled()
 
     def get_new_item_header_text(self) -> str:
-        return self.driver.find_element(self.Locators.NEW_ITEM_HEADER).text
+        return self.driver.find_element(*self.Locators.NEW_ITEM_HEADER).text
