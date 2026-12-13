@@ -33,9 +33,12 @@ class NewItemPage(BasePage):
 
     def select_folder_and_click_ok(self) -> FolderConfigurationPage:
         self.driver.find_element(By.CLASS_NAME, "com_cloudbees_hudson_plugins_folder_Folder").click()
-        self.driver.find_element(By.ID, "ok-button").click()
 
-        self.wait10.until(EC.presence_of_element_located((By.ID, "side-panel")))
+        ok_button = self.wait2.until(EC.presence_of_element_located((By.ID, "ok-button")))
+        scroll_value = int(ok_button.rect["y"] + ok_button.rect["height"] / 2)
+
+        ActionChains(self.driver).scroll_by_amount(0, scroll_value).perform()
+        ok_button.click()
 
         return FolderConfigurationPage(self.driver)
 

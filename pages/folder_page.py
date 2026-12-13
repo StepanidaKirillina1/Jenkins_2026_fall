@@ -13,3 +13,6 @@ class FolderPage(BasePage):
         from pages.new_item_page import NewItemPage
         self.wait10.until(EC.element_to_be_clickable((By.XPATH, "//a[contains(@href, 'newJob')]"))).click()
         return NewItemPage(self.driver)
+
+    def get_project_name(self) -> str:
+        return self.wait2.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "#main-panel h1"))).text
