@@ -80,7 +80,7 @@ jobs:
             java -jar /tmp/jenkins-cli.jar -s http://localhost:8081/ -http -auth "admin:${INITIAL_PASS}" groovy =
 
       - name: Pytest
-        run: pytest tests/ -v -s
+        run: pytest tests/ -v -s --alluredir=allure-results
         env:
           JENKINS_USERNAME: ${{ secrets.ADMIN_USERNAME }}
           JENKINS_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
