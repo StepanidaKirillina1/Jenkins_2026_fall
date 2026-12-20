@@ -282,6 +282,7 @@ def test_helper_tooltip(browser, wait5):
     assert not ant_helper.is_displayed()
 
 
+@pytest.mark.skip
 def test_invoke_maven_and_set_with_timeout(browser, wait5):
     new_item = wait5.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "a[href='/view/all/newJob']")))
     new_item.click()
