@@ -77,10 +77,7 @@
    ```powershell
    python -m pytest -v -s
    ```
-
-Некоторые учебные тесты задают адреса сайтов и учётные данные прямо в коде;
-настройки `.env` используются общими утилитами и фикстурой `browser`.
-
+   
 ## Выбор тестов
 
 Запуск одного файла:
@@ -95,6 +92,17 @@ python -m pytest tests/test_Serj_Jenkins.py -v -s
 python -m pytest -k jenkins -v -s
 ```
 
+## Запуск тестов с Allure отчётом локально
+
+```powershell
+python -m pytest -v -s --alluredir=allure-results
+```
+Посмотреть отчёт
+
+```powershell
+allure serve
+```
+
 ## CI
 
 Workflow `.github/workflows/ci.yml` запускается для pull request в `main`.
@@ -106,13 +114,21 @@ Jenkins из `_jenkins_data/jenkins_backup*`, запускает Jenkins в Dock
 секреты `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `DOCKER_USERNAME`, `DOCKER_PASSWORD`.
 В CI настройки передаются через переменные окружения.
 
-## Возможные проблемы
+## Запуск тестов с Allure отчётом на CI
 
-- Если локальное окружение сообщает `No Python at ...`, пересоздайте его
-  с установленным Python 3.12 и повторно установите зависимости.
-- Если pytest сообщает `unrecognized arguments: --order-dependencies`,
-  проверьте локальный `pytest.ini`: этот параметр относится к
-  [плагину pytest-order](https://pytest-order.readthedocs.io/en/stable/configuration.html#order-dependencies),
-  которого нет в `requirements.txt`. Для запуска с текущими зависимостями
-  удалите этот параметр из `addopts` либо разово выполните
-  `python -m pytest -o addopts="" -v -s`.
+1. Перейдите на страницу проекта [Jenkins_2026_fall](https://github.com/StepanidaKirillina1/Jenkins_2026_fall)
+2. Нажмите на вкладку Actions
+
+<img src="images/actions_tab.png" alt="actions_tab"/>
+
+3. Нажмите на последнюю ссылку pages build and deployment 
+
+<img src="images/pages_build_and_deployment_link.png" alt="pages_build_and_deployment_link"/>
+
+4. Нажмите на ссылку deploy
+
+<img src="images/deploy_link.png" alt="deploy_link"/>
+
+5. Произошёл переход на страницу Allure отчёта
+
+<img src="images/allure-results.png" alt="allure_report_overview" />
