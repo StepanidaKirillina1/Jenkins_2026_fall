@@ -114,7 +114,7 @@ Jenkins из `_jenkins_data/jenkins_backup*`, запускает Jenkins в Dock
 секреты `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `DOCKER_USERNAME`, `DOCKER_PASSWORD`.
 В CI настройки передаются через переменные окружения.
 
-## Запуск тестов с Allure отчётом на CI
+## Запуск тестов с Allure отчётом на GitHub Actions
 
 1. Перейдите на страницу проекта [Jenkins_2026_fall](https://github.com/StepanidaKirillina1/Jenkins_2026_fall)
 2. Нажмите на вкладку Actions
