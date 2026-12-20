@@ -1,5 +1,6 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
+import allure
 
 from pages.base_page import BasePage
 from pages.new_item_page import NewItemPage
@@ -29,6 +30,7 @@ class HomePage(BasePage):
             EC.visibility_of_element_located(self.FIRST_PROJECT_NAME)
         ).text
 
+    @allure.step("Click the New Item link")
     def click_new_item_link(self) -> NewItemPage:
         self.driver.find_element(By.CSS_SELECTOR, "a[href='/view/all/newJob']").click()
 

@@ -19,3 +19,7 @@ venv.bak/
 .env
 pytest.ini
 
+# Allure
+allure-results/
+allure-report/
+allure-history/

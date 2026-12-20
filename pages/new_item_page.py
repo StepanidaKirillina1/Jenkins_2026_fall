@@ -3,6 +3,7 @@ from typing import Self
 from selenium.webdriver import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
+import allure
 
 from pages.base_page import BasePage
 from pages.folder_configuration_page import FolderConfigurationPage
@@ -18,6 +19,7 @@ class NewItemPage(BasePage):
         super().__init__(driver)
         self.wait2.until(EC.visibility_of_element_located(self.Locators.NEW_ITEM_HEADER))
 
+    @allure.step("Enter '{name}' into the New Item field")
     def set_item_name(self, name: str) -> Self:
         self.wait2.until(EC.visibility_of_element_located((By.ID, "name"))).send_keys(name)
 
@@ -69,6 +71,7 @@ class NewItemPage(BasePage):
 
         return self
 
+    @allure.step("Get the error message text")
     def get_error_name_message(self) -> str:
 
         return self.wait2.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[class = 'error']"))).text
@@ -83,5 +86,6 @@ class NewItemPage(BasePage):
 
         return ok_button.is_enabled()
 
+    @allure.step("Get the New Item header text")
     def get_new_item_header_text(self) -> str:
         return self.driver.find_element(*self.Locators.NEW_ITEM_HEADER).text
