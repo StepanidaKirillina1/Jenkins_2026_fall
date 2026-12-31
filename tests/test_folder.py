@@ -16,7 +16,6 @@ def test_create_folder(browser):
     assert actual_project_name == folder_name
 
 def test_create_nested_folder(browser):
-
     parent_folder_name = random_data.generate_project_name()
     nested_folder_name = random_data.generate_project_name()
 
