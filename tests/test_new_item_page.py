@@ -20,13 +20,13 @@ def test_ok_button_disabled_when_name_is_blank(browser):
 
     assert not is_ok_button_enabled
 
-@pytest.mark.parametrize("unsupported_characters", ["?", "*", "/", "!", "%", "$", "&", ";", ":"])
-def test_verify_error_message(browser, unsupported_characters):
+@pytest.mark.parametrize("unsupported_character", ["?", "*", "/", "!", "%", "$", "&", ";", ":"])
+def test_verify_error_message(browser, unsupported_character):
     error_message = (
         HomePage(browser)
             .click_new_item_link()
-            .set_item_name(unsupported_characters)
+            .set_item_name(unsupported_character)
             .get_error_name_message()
     )
 
-    assert error_message == f"‘{unsupported_characters}’ is an unsafe character"
+    assert error_message == f"‘{unsupported_character}’ is an unsafe character"
