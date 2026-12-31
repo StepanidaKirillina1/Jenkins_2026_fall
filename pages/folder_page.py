@@ -16,3 +16,6 @@ class FolderPage(BasePage):
 
     def get_project_name(self) -> str:
         return self.wait2.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "#main-panel h1"))).text
+
+    def get_breadcrumbs_text(self) -> str:
+        return self.driver.find_element(By.ID, "breadcrumbs").text
