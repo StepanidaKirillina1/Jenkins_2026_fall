@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from functools import cached_property
 from typing import TYPE_CHECKING
 
 from selenium.webdriver.common.by import By
@@ -12,6 +13,11 @@ if TYPE_CHECKING:
 
 
 class BasePage(BaseModel):
+    @cached_property
+    def header(self) -> 'HeaderComponent':
+        from pages.components.header_component import HeaderComponent
+        return HeaderComponent(self.driver)
+
     def goto_home_page(self) -> HomePage:
         from pages.home_page import HomePage
 
