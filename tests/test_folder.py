@@ -33,3 +33,17 @@ def test_create_nested_folder(browser):
 
     assert parent_folder_name in breadcrumbs_text
     assert nested_folder_name in breadcrumbs_text
+
+def test_folder_creation_from_home_page(browser):
+    folder_name = random_data.generate_project_name()
+
+    is_created_folder_displayed = (HomePage(browser)
+        .click_new_item_link()
+        .set_item_name(folder_name)
+        .select_folder_and_click_ok()
+        .click_save_button()
+        .header.click_Jenkins_logo()
+        .is_created_job_displayed()
+    )
+
+    assert is_created_folder_displayed

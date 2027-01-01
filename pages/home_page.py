@@ -14,7 +14,7 @@ class HomePage(BasePage):
     NEW_ITEM_LINK = (By.XPATH, "//a[@href='/view/all/newJob']")
     MANAGE_JENKINS_LINK = (By.XPATH, "//a[contains(@id,'ManageJenkinsAction')]")
     FIRST_PROJECT_NAME = (By.CSS_SELECTOR, ".jenkins-table__link >span:first-child")
-    CREATE_JOB_LINK = (By.XPATH, "//a[@href='newJob']")
+    CREATED_JOB_LINK = (By.CSS_SELECTOR, "a[href^='job'].jenkins-table__link")
     SETUP_AGENT_LINK = (By.XPATH, "//a[@href='computer/new']")
     CONFIGURE_CLOUD_LINK = (By.XPATH, "//a[@href='cloud/']")
     LEARN_MORE_LINK = (By.XPATH, "//a[contains(@href,'jenkins.io')]")
@@ -43,10 +43,8 @@ class HomePage(BasePage):
 
         return ManageJenkinsPage(self.driver)
 
-    def is_create_job_displayed(self) -> bool:
-        return self.wait5.until(
-            EC.visibility_of_element_located(self.CREATE_JOB_LINK)
-        ).is_displayed()
+    def is_created_job_displayed(self) -> bool:
+        return self.wait2.until(EC.visibility_of_element_located(self.CREATED_JOB_LINK)).is_displayed()
 
     def is_setup_agent_displayed(self) -> bool:
         return self.wait5.until(
