@@ -24,7 +24,7 @@ def test_create_nested_folder(browser):
         .set_item_name(parent_folder_name)
         .select_folder_and_click_ok()
         .click_save_button()
-        .click_new_item()
+        .click_new_item_link()
         .set_item_name(nested_folder_name)
         .select_folder_and_click_ok()
         .click_save_button()
