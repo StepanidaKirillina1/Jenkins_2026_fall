@@ -62,3 +62,20 @@ def test_add_project_description_on_folder_configuration_page(browser):
     )
 
     assert actual_folder_description == folder_description
+
+def test_add_project_description_on_folder_page(browser):
+    folder_name = random_data.generate_project_name()
+    folder_description = random_data.generate_project_description()
+
+    actual_folder_description = (HomePage(browser)
+        .click_new_item_link()
+        .set_item_name(folder_name)
+        .select_folder_and_click_ok()
+        .click_save_button()
+        .click_add_description_link()
+        .set_folder_description(folder_description)
+        .click_save_button()
+        .get_folder_description()
+    )
+
+    assert actual_folder_description == folder_description
