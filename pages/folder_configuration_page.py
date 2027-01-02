@@ -10,6 +10,7 @@ from selenium.webdriver.support import expected_conditions as EC
 class FolderConfigurationPage(BasePage):
     class Locators:
         CONFIGURATION_SIDE_PANEL = (By.ID, "side-panel")
+        PROJECT_DESCRIPTION = (By.NAME, "_.description")
 
 
     def __init__(self, driver):
@@ -18,6 +19,11 @@ class FolderConfigurationPage(BasePage):
 
     def set_display_name(self, display_name: str) -> Self:
         self.driver.find_element(By.NAME, "_.displayNameOrNull").send_keys(display_name)
+
+        return self
+
+    def set_project_description(self, project_description: str) -> Self:
+        self.driver.find_element(*self.Locators.PROJECT_DESCRIPTION).send_keys(project_description)
 
         return self
 

@@ -7,7 +7,7 @@ from pages.base_page import BasePage
 class FolderPage(BasePage):
 
     def get_configuration_description(self) -> str:
-        return self.wait10.until(EC.visibility_of_element_located((By.ID, "view-message"))).text
+        return self.wait2.until(EC.visibility_of_element_located((By.ID, "view-message"))).text
 
     def click_new_item_link(self) -> 'NewItemPage':
         from pages.new_item_page import NewItemPage
