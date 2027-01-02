@@ -5,6 +5,13 @@ from pages.base_page import BasePage
 
 
 class FolderPage(BasePage):
+    class Locators:
+        ADD_DESCRIPTION_LINK = (By.CSS_SELECTOR, "#description-link")
+
+
+    def __init__(self, driver):
+        super().__init__(driver)
+        self.wait2.until(EC.visibility_of_element_located(self.Locators.ADD_DESCRIPTION_LINK))
 
     def get_configuration_description(self) -> str:
         return self.wait2.until(EC.visibility_of_element_located((By.ID, "view-message"))).text
